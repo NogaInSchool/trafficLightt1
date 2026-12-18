@@ -4,7 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace TrafficLightApp
+namespace trafficLight
 {
     internal static class Program
     {
@@ -14,7 +14,6 @@ namespace TrafficLightApp
         [STAThread]
         static void Main()
         {
-
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             Application.Run(new Form1());
