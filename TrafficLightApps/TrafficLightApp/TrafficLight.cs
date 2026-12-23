@@ -10,10 +10,11 @@ using System.Windows.Forms;
 
 namespace trafficLight
 {
-    public partial class Form1 : Form
+    public partial class TrafficLight : Form
     {
+       
         int color = 0;
-        public Form1()
+        public TrafficLight()
         {
             InitializeComponent();
         }
@@ -26,11 +27,7 @@ namespace trafficLight
         private void Stop_Click(object sender, EventArgs e)
         {
             timer.Stop();
-            red.BackColor = Color.White;
-            yellow.BackColor = Color.White;
-            green.BackColor = Color.White;
-            color = 0;
-
+            
         }
 
         private void timer_Tick(object sender, EventArgs e)
@@ -49,8 +46,26 @@ namespace trafficLight
             else if (color == 2)
             {
                 green.BackColor = Color.Green;
+                red.BackColor = Color.White;
+                yellow.BackColor = Color.White;
+                color = 3;
+            }
+            else if (color == 3)
+            {
+                Stop_Click(sender, e);
+                Start_Click(sender, e);
             }
         }
 
+        private void reset_Click(object sender, EventArgs e)
+        {
+            red.BackColor = Color.White;
+            yellow.BackColor = Color.White;
+            green.BackColor = Color.White;
+            color = 0;
+            Start_Click(sender, e);
+        }
+
+       
     }
 }
